@@ -1,5 +1,7 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // ---- LaTeX Rendereing ----
+// Robusto iniciador de la aplicación
+function initApp() {
+    try {
+        // ---- LaTeX Rendereing ----
     const renderMath = () => { if (window.MathJax) { MathJax.typesetPromise(); } };
 
     // ---- Accordion Logic ----
@@ -471,4 +473,16 @@ document.addEventListener("DOMContentLoaded", () => {
         let m2 = (0-yp1)/fp2;
         ctx.lineTo(X(l2x + sp2), Y(yp2)); ctx.stroke();
     }
-});
+    
+    } catch (e) {
+        document.body.innerHTML += `<div style="background:red;color:white;padding:20px;position:fixed;bottom:0;left:0;width:100%;z-index:99999;"><b>Error fatal de JavaScript:</b> ${e.message}<br>${e.stack}</div>`;
+        console.error("Error fatal:", e);
+    }
+}
+
+// Ejecutar inmediatamente si ya cargó, o esperar al evento DOM
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}

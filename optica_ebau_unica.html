@@ -1,0 +1,1161 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBAU Óptica Geométrica Madrid</title>
+    <style>
+:root {
+    --bg-dark: #0f1115;
+    --sidebar-bg: rgba(22, 25, 33, 0.7);
+    --panel-bg: rgba(30, 35, 46, 0.6);
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108, 92, 231, 0.4);
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a5b1;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --chat-bg: #1e222d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    background: radial-gradient(circle at top right, rgba(108, 92, 231, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(0, 184, 148, 0.1), transparent 40%);
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Sidebar & Accordion */
+.sidebar {
+    width: 300px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--border-color);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.brand { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); border-radius: 50%; }
+.brand h2 { font-size: 1.2rem; font-weight: 800; }
+
+.accordion-item { margin-bottom: 10px; }
+.accordion-header {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    transition: all 0.2s;
+}
+.accordion-header:hover { background: rgba(255,255,255,0.1); }
+.accordion-header.active { background: var(--accent); border-color: var(--accent); }
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+.accordion-content.open { max-height: 300px; }
+
+.sub-nav-links { list-style: none; padding: 10px 0 0 15px; }
+.sub-nav-links li {
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+.sub-nav-links li:hover { background: rgba(255,255,255,0.05); color: white; }
+.sub-nav-links li.active { color: #a29bfe; border-left: 2px solid #a29bfe; background: rgba(108, 92, 231, 0.1); }
+
+.menu-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.menu-btn:hover { background: rgba(255,255,255,0.05); }
+.menu-btn.active { background: var(--accent); color: white; }
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 50px;
+    position: relative; /* For the chatbot absolute positioning */
+}
+
+header h1 { font-size: 2.2rem; margin-bottom: 5px; background: linear-gradient(to right, #fff, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+header p { color: var(--text-secondary); margin-bottom: 30px; }
+
+.view-section { display: none; animation: fadeIn 0.3s ease; }
+.view-section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.hidden { display: none !important; }
+
+/* Grids and Cards */
+.exercise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+.exercise-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; cursor: pointer; transition: all 0.2s; }
+.exercise-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.exercise-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.exercise-card p { color: var(--text-secondary); font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; background: rgba(108, 92, 231, 0.2); color: #a29bfe; font-weight: bold; margin-bottom: 15px; display: inline-block;}
+
+/* Detail */
+.back-btn { background: transparent; color: white; border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 8px; cursor: pointer; margin-bottom: 20px; }
+.back-btn:hover { background: rgba(255,255,255,0.1); }
+.exercise-detail h2 { margin-bottom: 15px; }
+
+/* Theory Container Content formatting fixes (which broke the previous call) */
+.theory-content h2 { color: #a29bfe; margin-top: 25px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+.theory-content h2:first-child { margin-top: 0; }
+.theory-content h3 { color: #8e44ad; margin-top: 20px; margin-bottom: 10px; }
+.theory-content ul, .theory-content ol { margin-left: 20px; margin-bottom: 20px; }
+
+/* Simulator */
+.simulator-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px; }
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+.input-group input, .input-group select { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: white; padding: 12px; border-radius: 8px; font-size: 1rem; }
+.input-group small { display: block; margin-top: 5px; color: var(--text-secondary); font-size: 0.85rem; }
+
+.primary-btn { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
+.primary-btn:hover { background: #5a4bcf; }
+
+.ray-legend { list-style: none; display: flex; gap: 20px; margin-bottom: 15px; font-size: 0.9rem; justify-content: center; }
+canvas { background: #11141c; border-radius: 12px; width: 100%; border: 1px solid var(--border-color); margin-top: 10px;}
+
+/* Chatbot */
+.chatbot-trigger { position: absolute; bottom: 30px; right: 40px; width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 20px var(--accent-glow); transition: transform 0.2s; z-index: 100; }
+.chatbot-trigger:hover { transform: scale(1.1); }
+.chatbot-container { position: absolute; bottom: 100px; right: 40px; width: 350px; height: 450px; background: var(--chat-bg); border: 1px solid var(--border-color); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5); z-index: 100; transition: all 0.3s; }
+.chatbot-container.closed { opacity: 0; pointer-events: none; transform: translateY(20px); }
+.chatbot-header { background: #2a2e3a; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; border-bottom: 1px solid var(--border-color); }
+.chatbot-close { cursor: pointer; color: var(--text-secondary); }
+.chatbot-close:hover { color: white; }
+.chatbot-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; }
+.msg.bot { background: rgba(108, 92, 231, 0.2); border: 1px solid rgba(108, 92, 231, 0.5); align-self: flex-start; border-bottom-left-radius: 2px;}
+.msg.user { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); align-self: flex-end; border-bottom-right-radius: 2px;}
+.chatbot-input { padding: 15px; background: #2a2e3a; display: flex; gap: 10px; }
+.chatbot-input input { flex: 1; background: #1a1d24; border: 1px solid var(--border-color); color: white; padding: 10px; border-radius: 8px; outline: none; }
+.chatbot-input button { background: var(--accent); border: none; color: white; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"></div>
+                <h2>Óptica EBAU</h2>
+            </div>
+            
+            <div class="nav-accordion">
+                <!-- Categoria: ESPEJOS -->
+                <div class="accordion-item">
+                    <button class="accordion-header" id="btn-espejos">
+                        <span>🪞 Espejos Esféricos</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="sub-nav-links">
+                            <li data-action="teoria" data-type="espejos">📘 Teoría General</li>
+                            <li data-action="ejercicios" data-type="espejos_concavos">Espejos Cóncavos</li>
+                            <li data-action="ejercicios" data-type="espejos_convexos">Espejos Convexos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Categoria: LENTES -->
+                <div class="accordion-item">
+                    <button class="accordion-header" id="btn-lentes">
+                        <span>👓 Lentes Delgadas</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="sub-nav-links">
+                            <li data-action="teoria" data-type="lentes">📘 Teoría General</li>
+                            <li data-action="ejercicios" data-type="lentes_convergentes">Convergentes</li>
+                            <li data-action="ejercicios" data-type="lentes_divergentes">Divergentes</li>
+                            <li data-action="ejercicios" data-type="sistemas_lentes">Sistemas y Ojo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Categoria: SIMULADOR -->
+                <button class="menu-btn direct-link active" data-action="simulador">🧮 Simulador y Trazado de Rayos</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View: Content Renderer (Theory or Exercises) -->
+            <section id="view-content" class="view-section">
+                <header>
+                    <h1 id="content-title">Título</h1>
+                    <p id="content-subtitle">Subtítulo</p>
+                </header>
+                <div id="exercise-grid" class="exercise-grid hidden">
+                    <!-- Exercise cards -->
+                </div>
+                <div id="theory-container" class="theory-content glass-panel hidden">
+                    <!-- Theory HTML -->
+                </div>
+            </section>
+
+            <!-- View: Exercise Detail -->
+            <section id="view-detail" class="view-section">
+                <button class="back-btn" id="back-to-list">← Volver a los Ejercicios</button>
+                <article class="exercise-detail" id="exercise-detail-content">
+                    <!-- Detail content injected here -->
+                </article>
+            </section>
+
+            <!-- View: Calculator / Simulator -->
+            <section id="view-calculator" class="view-section active">
+                <header>
+                    <h1>Simulador y Trazado de Rayos Exacto</h1>
+                    <p>Calcula y dibuja los 3 rayos principales con rigor físico.</p>
+                </header>
+                
+                <div class="simulator-layout">
+                    <!-- left column: Inputs -->
+                    <div class="calc-inputs glass-panel">
+                        <div class="input-group">
+                            <label for="calc-type">Tipo de Elemento:</label>
+                            <select id="calc-type">
+                                <option value="espejo_concavo">Espejo Cóncavo</option>
+                                <option value="espejo_convexo">Espejo Convexo</option>
+                                <option value="lente_convergente">Lente Convergente</option>
+                                <option value="lente_divergente">Lente Divergente</option>
+                                <option value="sistema_lentes">Sistema de 2 Lentes</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="calc-s">Posición del objeto ($s$) en cm:</label>
+                            <input type="number" id="calc-s" value="-40" step="any">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="calc-y">Tamaño del objeto ($y$) en cm:</label>
+                            <input type="number" id="calc-y" value="10" step="any">
+                        </div>
+                        
+                        <div id="focal-group" class="input-group">
+                            <label id="focal-label" for="calc-f">Radio / Focal en cm:</label>
+                            <!-- input value is an absolute param, signage dictated by type -->
+                            <input type="number" id="calc-f" value="20" step="any">
+                            <small id="focal-hint">Módulo |f| para lentes o |R| para espejos.</small>
+                        </div>
+
+                        <div id="sistema-group" class="hidden" style="border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 15px; margin-top: 10px;">
+                            <div class="input-group">
+                                <label for="calc-type-2">Tipo de Lente 2:</label>
+                                <select id="calc-type-2">
+                                    <option value="lente_convergente">Lente Convergente</option>
+                                    <option value="lente_divergente">Lente Divergente</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="calc-f2">Focal de Lente 2 (|f'|) en cm:</label>
+                                <input type="number" id="calc-f2" value="10" step="any">
+                            </div>
+                            <div class="input-group">
+                                <label for="calc-d">Separación ($d$) en cm:</label>
+                                <input type="number" id="calc-d" value="30" step="any">
+                            </div>
+                        </div>
+
+                        <button id="btn-calculate" class="primary-btn">Trazar Rayos y Calcular</button>
+                    </div>
+
+                    <!-- right column: formulas -->
+                    <div class="calc-results glass-panel">
+                        <h3>Desarrollo Formal</h3>
+                        <div id="calc-output">
+                            <p class="placeholder-text">Pulsa "Trazar" para ver los cálculos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- full width canvas -->
+                <div class="diagram-container glass-panel">
+                    <h3>Diagrama de Rayos (Escala Exacta)</h3>
+                    <ul class="ray-legend">
+                        <li><span style="color:magenta">■</span> Rayo 1: Paralelo y hacia F/F'</li>
+                        <li><span style="color:cyan">■</span> Rayo 2: Hacia el Centro (Ojo/Vértice o C)</li>
+                        <li><span style="color:yellow">■</span> Rayo 3: Pasa por F/F' y sale Paralelo</li>
+                    </ul>
+                    <canvas id="ray-canvas" width="900" height="400"></canvas>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Chatbot Widget -->
+        <div id="chatbot-widget" class="chatbot-container closed">
+            <div class="chatbot-header">
+                <div>💬 Ayudante Óptico</div>
+                <div id="chat-toggle-btn" class="chatbot-close">✕</div>
+            </div>
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="msg bot">¡Hola! Soy tu asistente para la EBAU. Puedo resolver dudas como: "¿Qué es el convenio DIN?", "¿Fórmula del espejo?" o "¿Aumento lateral?". Pregúntame lo que necesites.</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input-text" placeholder="Escribe tu duda aquí...">
+                <button id="chat-send-btn">Enviar</button>
+            </div>
+        </div>
+        
+        <!-- Trigger Button -->
+        <div id="chatbot-trigger" class="chatbot-trigger">
+            💬
+        </div>
+    </div>
+
+    
+    <script>
+const teoria = {
+    espejos: `
+        <h2>Teoría de Espejos Esféricos (Convenio DIN 1335)</h2>
+        <p>Un espejo esférico es una porción de superficie esférica reflectante. Según el convenio DIN, la luz incidente viaja de izquierda a derecha. El vértice del espejo (punto central donde corta al eje óptico) se toma como origen de coordenadas (0,0).</p>
+        
+        <h3>Fórmulas Clave</h3>
+        <ul>
+            <li><b>Ecuación Fundamental del Espejo Esférico:</b> \\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{1}{f} = \\frac{2}{R} \\]
+                <br><em>Sirve para:</em> Calcular la posición de la imagen ($s'$), la posición del objeto ($s$), la focal ($f$) o el radio de curvatura ($R$) si se conocen los demás datos. Recuerda que para espejos, el foco ($F$) y el centro de curvatura ($C$) están en un mismo lado.
+            </li>
+            <li><b>Aumento Lateral ($M$):</b> \\[ M = \\frac{y'}{y} = -\\frac{s'}{s} \\]
+                <br><em>Sirve para:</em> Averiguar el tamaño de la imagen ($y'$), si está derecha ($M>0$) o invertida ($M<0$) y si es mayor o menor ($|M|$).
+            </li>
+        </ul>
+
+        <h3>Parámetros y Signos</h3>
+        <ul>
+            <li><b>Centro de curvatura ($C$):</b> Centro de la esfera.</li>
+            <li><b>Foco ($F$):</b> Punto medio donde convergen rayos paralelos, $f = R/2$.</li>
+            <li><b>Espejo Cóncavo:</b> Superficie hundida hacia adentro. Centro a la izquierda del vértice $\\implies R < 0$ y $f < 0$. Forman imágenes reales (excepto si el objeto está muy cerca, $ |s| < |f| $).</li>
+            <li><b>Espejo Convexo:</b> Superficie abombada hacia afuera (como retrovisores o espejos de garaje). Centro a la derecha del vértice $\\implies R > 0$ y $f > 0$. <b>Siempre</b> forman imágenes virtuales, derechas y más pequeñas.</li>
+            <li><b>Imágenes en espejos:</b> Las imágenes Reales se forman a la <b>izquierda</b> ($s' < 0$) donde pueden ser recogidas en una pantalla. Las Virtuales se forman a la <b>derecha</b> ($s' > 0$) detrás del espejo.</li>
+        </ul>
+    `,
+    lentes: `
+        <h2>Teoría de Lentes Delgadas y El Ojo (DIN 1335)</h2>
+        <p>Una lente delgada es un medio transparente (generalmente vidrio) limitado por dos superficies esféricas. Actúan refractando (desviando) la luz, no reflejándola.</p>
+        
+        <h3>Fórmulas Clave</h3>
+        <ul>
+            <li><b>Ecuación de las Lentes (Ecuación de Gauss):</b> \\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\]
+                <br><em>Sirve para:</em> Relacionar la posición donde colocamos el objeto ($s$), dónde se forma su imagen ($s'$) y la distancia focal imagen de la lente ($f'$).
+            </li>
+            <li><b>Aumento Lateral ($M$):</b> \\[ M = \\frac{y'}{y} = \\frac{s'}{s} \\]
+                <br><em>Sirve para:</em> Saber el tamaño y orientación de la imagen. *(¡Ojo! En lentes no lleva signo negativo la fracción $s'/s$)*.
+            </li>
+            <li><b>Fórmula del Constructor de Lentes:</b> \\[ \\frac{1}{f'} = (n-1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right) \\]
+                <br><em>Sirve para:</em> Calcular la focal ($f'$) de una lente a partir del índice de refracción del material ($n$) y de sus radios de curvatura ($R_1, R_2$).
+            </li>
+            <li><b>Potencia ($P$):</b> \\[ P = \\frac{1}{f'} \\]
+                <br><em>Sirve para:</em> Medir cuánto "desvía" la lente. Se expresa en <b>Dioptrías (D)</b>, obligando a introducir $f'$ en <b>metros</b>.
+            </li>
+        </ul>
+
+        <h3>Tipos de Lentes y El Ojo Humano</h3>
+        <ul>
+            <li><b>Lente Convergente (Positiva):</b> Más gruesa en el centro. Focal imagen a la derecha ($f' > 0$). Potencia $P > 0$. Pueden formar imágenes reales e invertidas, o virtuales, derechas y mayores (actuando como lupa).</li>
+            <li><b>Lente Divergente (Negativa):</b> Más delgada en el centro. Focal imagen a la izquierda ($f' < 0$). Potencia $P < 0$. Las divergentes <b>siempre</b> arrojan una imagen Virtual, Derecha y Menor.</li>
+            <li><b>Defecto de Visión: Miopía.</b> El ojo es demasiado convergente. El paciente no puede ver de lejos (su punto remoto $X_R$ está antes del infinito). Solución: Se usan <b>Lentes Divergentes</b> ($P < 0$) para crear una imagen virtual en su $X_R$ de los objetos provenientes del $-\\infty$.</li>
+            <li><b>Defecto de Visión: Hipermetropía.</b> El ojo es poco convergente. No ve bien de cerca (punto próximo $X_P$ alejado de los 25cm habituales). Solución: Se usan <b>Lentes Convergentes</b> ($P > 0$) para traer los objetos desde 25cm hasta su verdadero $X_P$.</li>
+        </ul>
+    `
+};
+
+const exercises = [
+    // --- ESPEJOS CONCAVOS ---
+    {
+        id: "ec1",
+        category: "espejos_concavos",
+        year: "EBAU Madrid - Junio 2021, Opción A, P4",
+        statement: "Un objeto de 2 cm de altura se sitúa a 30 cm de un espejo cóncavo cuyo radio de curvatura es 40 cm. Calcule la posición y el tamaño de la imagen formada, e indique su naturaleza.",
+        solution: `
+            <p><b>Datos (DIN 1335):</b> $y = +2 \\text{ cm}$, $s = -30 \\text{ cm}$, cóncavo $\\implies R = -40 \\text{ cm}$ y  $f = R/2 = -20 \\text{ cm}$.</p>
+            <p><b>1. Posición de la imagen ($s'$):</b></p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{1}{f} \\implies \\frac{1}{s'} + \\frac{1}{-30} = \\frac{1}{-20} \\]</p>
+            <p>\\[ \\frac{1}{s'} = -\\frac{1}{20} + \\frac{1}{30} = \\frac{-3 + 2}{60} = -\\frac{1}{60} \\implies s' = -60 \\text{ cm} \\]</p>
+            <p><b>2. Aumento y Tamaño:</b></p>
+            <p>\\[ M = -\\frac{s'}{s} = -\\frac{-60}{-30} = -2 \\]</p>
+            <p>\\[ y' = M \\cdot y = -2 \\cdot (+2) = -4 \\text{ cm} \\]</p>
+            <p><b>Naturaleza:</b> Al ser $s' < 0$ se forma delante del espejo, luego es <b>Real</b>. Como $y' < 0$, está <b>Invertida</b>. Su valor absoluto es mayor que el objeto ($4 > 2$), es de <b>Mayor Tamaño</b>.</p>
+        `
+    },
+    {
+        id: "ec2",
+        category: "espejos_concavos",
+        year: "EBAU Madrid - Modelo 2019, Opción B, P4",
+        statement: "Determine a qué distancia debe colocarse un objeto delante de un espejo cóncavo de 60 cm de radio para obtener una imagen virtual, derecha y tres veces mayor que el objeto.",
+        solution: `
+            <p><b>Datos:</b> Cóncavo $\\implies R = -60 \\text{ cm}$, por tanto $f = -30 \\text{ cm}$. Imagen virtual y derecha $\\implies$ Aumento $M = +3$.</p>
+            <p><b>1. Planteamiento de Ecuaciones:</b></p>
+            <p>\\[ M = -\\frac{s'}{s} = +3 \\implies s' = -3s \\]</p>
+            <p><b>2. Cálculo de la posición del objeto ($s$):</b></p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{1}{f} \\implies \\frac{1}{-3s} + \\frac{1}{s} = \\frac{1}{-30} \\]</p>
+            <p>Multiplicamos toda la ecuación por $3s$ para quitar denominadores (o hacemos el mcm que es $3s$):</p>
+            <p>\\[ \\frac{-1 + 3}{3s} = -\\frac{1}{30} \\implies \\frac{2}{3s} = -\\frac{1}{30} \\]</p>
+            <p>\\[ 3s = -60 \\implies s = -20 \\text{ cm} \\]</p>
+            <p><b>Conclusión:</b> El objeto debe situarse a 20 cm a la izquierda del espejo. Para que la imagen de un espejo cóncavo sea virtual, el objeto debe estar entre el foco ($|f|=30\\text{cm}$) y el vértice.</p>
+        `
+    },
+    {
+        id: "ec3",
+        category: "espejos_concavos",
+        year: "EBAU Madrid - Septiembre 2017, Opción A, P4",
+        statement: "Un espejo esférico cóncavo forma, de un objeto de 5 cm, una imagen real e invertida de 10 cm situada a 40 cm del espejo. Calcule la posición del objeto y el radio de curvatura del espejo.",
+        solution: `
+            <p><b>Datos:</b> $y = +5 \\text{ cm}$. Es una imagen real e invertida, lo que implica (DIN 1335) que el tamaño es negativo $y' = -10 \\text{ cm}$, y que la distancia de la imagen es negativa (a la izquierda) $s' = -40 \\text{ cm}$.</p>
+            <p><b>1. Posición del objeto ($s$):</b></p>
+            <p>Utilizamos el concepto de aumento lateral $M$ para ambas fórmulas:</p>
+            <p>\\[ M = \\frac{y'}{y} = \\frac{-10}{5} = -2 \\]</p>
+            <p>\\[ M = -\\frac{s'}{s} \\implies -2 = -\\frac{-40}{s} \\implies -2s = 40 \\implies s = -20 \\text{ cm} \\]</p>
+            <p><b>2. Radio de Curvatura ($R$):</b></p>
+            <p>Sabiendo $s$ y $s'$ aplicamos la ecuación fundamental:</p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{2}{R} \\implies \\frac{1}{-40} + \\frac{1}{-20} = \\frac{2}{R} \\]</p>
+            <p>\\[ -\\frac{1}{40} - \\frac{2}{40} = -\\frac{3}{40} \\implies \\frac{2}{R} = -\\frac{3}{40} \\]</p>
+            <p>\\[ -3R = 80 \\implies R = -26.67 \\text{ cm} \\]</p>
+        `
+    },
+
+    // --- ESPEJOS CONVEXOS ---
+    {
+        id: "ex1",
+        category: "espejos_convexos",
+        year: "EBAU Madrid - Julio 2022, Opción B, P4",
+        statement: "Un espejo retrovisor convexo tiene un radio de curvatura de 2 m. Un coche (objeto) de 1.5 m de altura se encuentra a 5 m del espejo. Determine la posición y el tamaño de la imagen formada.",
+        solution: `
+            <p><b>Datos de Espejo Convexo:</b> El centro está a la derecha $\\implies R = +200 \\text{ cm}$. Foco $f = +100 \\text{ cm}$. Objeto situado delante $\\implies s = -500 \\text{ cm}$. Tamaño $y = +150 \\text{ cm}$.</p>
+            <p><b>1. Posición ($s'$):</b></p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{-500} = \\frac{1}{100} \\implies \\frac{1}{s'} = \\frac{1}{100} + \\frac{1}{500} \\]</p>
+            <p>\\[ \\frac{1}{s'} = \\frac{5}{500} + \\frac{1}{500} = \\frac{6}{500} \\implies s' = +\\frac{500}{6} \\approx +83.33 \\text{ cm} \\]</p>
+            <p><b>2. Tamaño ($y'$):</b></p>
+            <p>\\[ M = -\\frac{s'}{s} = -\\frac{(500/6)}{-500} = +\\frac{1}{6} \\]</p>
+            <p>\\[ y' = M \\cdot y = \\frac{1}{6} \\cdot 150 = +25 \\text{ cm} \\]</p>
+            <p><b>Naturaleza:</b> $s'>0$ (Detrás del espejo $\\implies$ Virtual), $M>0$ (Derecha), de menor tamaño. Caso siempre típico de retrovisores y convexos.</p>
+        `
+    },
+    {
+        id: "ex2",
+        category: "espejos_convexos",
+        year: "EBAU Madrid - Junio 2018, Opción A, P4",
+        statement: "A 10 cm de un espejo convexo de distancia focal en módulo 20 cm se sitúa un objeto. Calcule la posición de la imagen y construya el diagrama de rayos (aquí numéricamente).",
+        solution: `
+            <p><b>Datos:</b> Nos dicen MÓDULO 20cm, pero como nos dicen que es un espejo convexo, la convención obliga a que $f > 0$. Por tanto $f = +20 \\text{ cm}$. El objeto $\\implies s = -10 \\text{ cm}$.</p>
+            <p><b>Procedimiento:</b></p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{-10} = \\frac{1}{20} \\implies \\frac{1}{s'} = \\frac{1}{20} + \\frac{1}{10} \\]</p>
+            <p>\\[ \\frac{1}{s'} = \\frac{1}{20} + \\frac{2}{20} = \\frac{3}{20} \\implies s' = +\\frac{20}{3} \\approx +6.67 \\text{ cm} \\]</p>
+            <p><b>Aumento:</b></p>
+            <p>\\[ M = -\\frac{s'}{s} = -\\frac{(20/3)}{-10} = +\\frac{20}{30} = +0.67 \\]</p>
+            <p>Imagen virtual en <script src="app.js"></script>6.67$ cm y derecha, a dos tercios del tamaño original.</p>
+        `
+    },
+    {
+        id: "ex3",
+        category: "espejos_convexos",
+        year: "EBAU Madrid - Modelo 2016, Opción B, P4",
+        statement: "Un objeto se sitúa delante de un espejo esférico y se observa que su imagen, virtual y derecha, es de un cuarto del tamaño del objeto. Si la distancia entre objeto e imagen es 50 cm, halle el radio del espejo.",
+        solution: `
+            <p><b>Análisis y Sistema de Ecuaciones:</b> Imagen derecha e un cuarto menor implica $M = +1/4$. Al ser virtual, $s' > 0$, mientras que el objeto real está a $s < 0$.</p>
+            <p>\\[ M = -\\frac{s'}{s} = \\frac{1}{4} \\implies s' = -\\frac{s}{4} \\]</p>
+            <p>La distancia total física objeto-imagen viene dada por $s' - s$ (la parte positiva menos la negativa aporta magnitud neta sumando ambos segmentos físicamente).</p>
+            <p>\\[ s' - s = 50 \\text{ cm} \\]</p>
+            <p><b>1. Despejando $s$:</b></p>
+            <p>\\[ \\left(-\\frac{s}{4}\\right) - s = 50 \\implies -s - 4s = 200 \\implies -5s = 200 \\implies s = -40 \\text{ cm} \\]</p>
+            <p>\\[ s' = -\\frac{-40}{4} = +10 \\text{ cm} \\]</p>
+            <p><b>2. Conociendo posiciones calculamos R:</b></p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{2}{R} \\implies \\frac{1}{10} + \\frac{1}{-40} = \\frac{2}{R} \\]</p>
+            <p>\\[ \\frac{4}{40} - \\frac{1}{40} = \\frac{3}{40} \\implies \\frac{2}{R} = \\frac{3}{40} \\implies 3R = 80 \\implies R = +\\frac{80}{3} \\approx +26.67 \\text{ cm} \\]</p>
+            <p>Al ser $R > 0$ se justifica matemáticamente que el espejo es de tipo convexo.</p>
+        `
+    },
+
+    // --- LENTES CONVERGENTES ---
+    {
+        id: "lc1",
+        category: "lentes_convergentes",
+        year: "EBAU Madrid - Junio 2023, Opción B, P4",
+        statement: "Una lente convergente tiene una distancia focal de 15 cm. Se coloca un objeto luminosos a 45 cm de la lente. Determine la posición de la imagen y el aumento lateral.",
+        solution: `
+            <p><b>Datos (Lentes):</b> Para una lente convergente, la focal imagen cae al lado derecho: $f' = +15 \\text{ cm}$. Posición de objeto $s = -45 \\text{ cm}$. Ecuación: Gauss.</p>
+            <p><b>1. Cálculo Posición ($s'$):</b></p>
+            <p>\\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\implies \\frac{1}{s'} - \\frac{1}{-45} = \\frac{1}{15} \\]</p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{45} = \\frac{1}{15} \\implies \\frac{1}{s'} = \\frac{1}{15} - \\frac{1}{45} \\]</p>
+            <p>\\[ \\frac{1}{s'} = \\frac{3}{45} - \\frac{1}{45} = \\frac{2}{45} \\implies s' = +\\frac{45}{2} = +22.5 \\text{ cm} \\]</p>
+            <p><b>2. Aumento Lateral ($M$):</b></p>
+            <p>(En lentes NO hay menos en el aumento)</p>
+            <p>\\[ M = \\frac{s'}{s} = \\frac{22.5}{-45} = -0.5 \\]</p>
+            <p><b>Conclusión:</b> Real, invertida, menor tamaño.</p>
+        `
+    },
+    {
+        id: "lc2",
+        category: "lentes_convergentes",
+        year: "EBAU Madrid - Septiembre 2020, Opción A, P4",
+        statement: "Utilizamos una lente convergente como lupa (potencia +10 dioptrías). Si observamos un sello situado a 8 cm de ella, determine dónde se forma la imagen y si es real o virtual.",
+        solution: `
+            <p><b>Conversión de sistema y Datos:</b> Potencia Dióptrica $P = \\frac{1}{f'}$ en metros. $P = +10 \\text{ D} \\implies f' = \\frac{1}{10} = +0.1 \\text{ m} = +10 \\text{ cm}$. El objeto-sello $s = -8 \\text{ cm}$. Está dentro de la focal (actuación de lupa).</p>
+            <p><b>Cálculos:</b></p>
+            <p>\\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\implies \\frac{1}{s'} - \\frac{1}{-8} = \\frac{1}{10} \\]</p>
+            <p>\\[ \\frac{1}{s'} = \\frac{1}{10} - \\frac{1}{8} = \\frac{4}{40} - \\frac{5}{40} = -\\frac{1}{40} \\implies s' = -40 \\text{ cm} \\]</p>
+            <p>\\[ M = \\frac{s'}{s} = \\frac{-40}{-8} = +5 \\]</p>
+            <p><b>Propiedades:</b> Al tener focal negativa $s' < 0$ para lentes, la luz no llega verdaderamente a ese punto, lo que significa imagen <b>Virtual</b> y al ser M>0 <b>Derecha</b> cinco veces mayor.</p>
+        `
+    },
+    {
+        id: "lc3",
+        category: "lentes_convergentes",
+        year: "EBAU Madrid - Junio 2016, Opción B, P4",
+        statement: "Se forma una imagen real en una pantalla situada a 60 cm de una lente convergente, siendo el tamaño de la imagen el doble que el del objeto. Calcule la potencia de la lente.",
+        solution: `
+            <p><b>Entendiendo las propiedades de Reales en Lentes:</b> Una imagen sobre una pantalla obligatoriamente es REAL, por tanto en la lente recae a su derecha: $s' = +60 \\text{ cm}$. Las imágenes reales puras siempre son invertidas en sistemas simples $\\implies M = -2$.</p>
+            <p><b>1. Determinación de s:</b></p>
+            <p>\\[ M = \\frac{s'}{s} \\implies -2 = \\frac{60}{s} \\implies s = -30 \\text{ cm} \\]</p>
+            <p><b>2. Cálculo de f' y P:</b></p>
+            <p>\\[ \\frac{1}{f'} = \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{60} - \\frac{1}{-30} \\]</p>
+            <p>\\[ \\frac{1}{f'} = \\frac{1}{60} + \\frac{2}{60} = \\frac{3}{60} \\implies f' = +20 \\text{ cm} = +0.2 \\text{ m} \\]</p>
+            <p>La Potencia Dióptrica es la inversa expresada en metros.</p>
+            <p>\\[ P = \\frac{1}{f'_{m}} = \\frac{1}{0.2} = +5 \\text{ Dioptrías} \\]</p>
+        `
+    },
+
+    // --- LENTES DIVERGENTES ---
+    {
+        id: "ld1",
+        category: "lentes_divergentes",
+        year: "EBAU Madrid - Julio 2021, Opción A, P4",
+        statement: "Dada una lente divergente de potencia -5 D. A 40 cm de la lente se coloca un objeto luminoso. Halle la posición de la imagen resultante.",
+        solution: `
+            <p><b>Datos:</b> Divergente $\\implies P = -5 \\text{ D} \\implies f' = \\frac{1}{-5} = -0.2 \\text{ m} = -20 \\text{ cm}$. Objeto en $s = -40 \\text{ cm}$.</p>
+            <p><b>Resolución (Gauss):</b></p>
+            <p>\\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\implies \\frac{1}{s'} - \\frac{1}{-40} = \\frac{1}{-20} \\]</p>
+            <p>\\[ \\frac{1}{s'} + \\frac{1}{40} = -\\frac{1}{20} \\implies \\frac{1}{s'} = -\\frac{1}{20} - \\frac{1}{40} \\]</p>
+            <p>\\[ \\frac{1}{s'} = -\\frac{2}{40} - \\frac{1}{40} = -\\frac{3}{40} \\implies s' = -\\frac{40}{3} \\approx -13.33 \\text{ cm} \\]</p>
+            <p>Queda una imagen virtual en el mismo plano que el objeto a -13.33cm del eje óptico de la lente.</p>
+        `
+    },
+    {
+        id: "ld2",
+        category: "lentes_divergentes",
+        year: "EBAU Madrid - Modelo 2018, Opción B, P4",
+        statement: "Un objeto tiene una altura de 5 cm y se coloca a 15 cm de una lente divergente. Si la imagen que se forma mide 2 cm de altura, calcule la distancia focal de la lente.",
+        solution: `
+            <p><b>Convenciones Lentes Divergentes:</b> Estas lentes nunca invierten imágenes reales. Por lo que producen siempre resultados Virtuales, Derechas y Menores $\\implies y' = +2 \\text{ cm}$ (porque $y = +5 \\text{ cm}$). Además $s = -15 \\text{ cm}$.</p>
+            <p><b>1. Aumento ($M$):</b></p>
+            <p>\\[ M = \\frac{y'}{y} = \\frac{2}{5} = +0.4 \\]</p>
+            <p>\\[ M = \\frac{s'}{s} \\implies 0.4 = \\frac{s'}{-15} \\implies s' = 0.4 \\cdot (-15) = -6 \\text{ cm} \\]</p>
+            <p><b>2. Cálculo Focal ($f'$):</b></p>
+            <p>\\[ \\frac{1}{f'} = \\frac{1}{s'} - \\frac{1}{s} \\implies \\frac{1}{f'} = \\frac{1}{-6} - \\frac{1}{-15} \\]</p>
+            <p>MCM de 6 y 15 = 30.</p>
+            <p>\\[ \\frac{1}{f'} = -\\frac{5}{30} + \\frac{2}{30} = -\\frac{3}{30} = -\\frac{1}{10} \\implies f' = -10 \\text{ cm} \\]</p>
+        `
+    },
+    {
+        id: "ld3",
+        category: "lentes_divergentes",
+        year: "EBAU Madrid - Junio 2015, Opción A, P3",
+        statement: "Ante una lente divergente de focal f' = -30 cm se obtiene una imagen cuyo tamaño es la tercera parte que el objeto original. Determine a qué distancia se ha colocado el objeto.",
+        solution: `
+            <p><b>Deducción Deductiva Div:</b> Focal imagen de divergente $f' = -30 \\text{ cm}$. M es un tercio y derecha: $M = +\\frac{1}{3}$.</p>
+            <p><b>1. Despeje paramétrico ($s'$ vs $s$):</b></p>
+            <p>\\[ M = \\frac{s'}{s} = \\frac{1}{3} \\implies s' = \\frac{s}{3} \\]</p>
+            <p><b>2. Función de Gauss general de Lentes:</b></p>
+            <p>\\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\implies \\frac{1}{s/3} - \\frac{1}{s} = \\frac{1}{-30} \\]</p>
+            <p>\\[ \\frac{3}{s} - \\frac{1}{s} = -\\frac{1}{30} \\implies \\frac{2}{s} = -\\frac{1}{30} \\]</p>
+            <p>\\[ s = 2 \\cdot (-30) = -60 \\text{ cm} \\]</p>
+            <p>Situaremos entonces el objeto a 60 centímetros del ente óptico.</p>
+        `
+    },
+
+    // --- SISTEMAS DE LENTES (Y Ojo humano que rige la misma mecánica) ---
+    {
+        id: "sl1",
+        category: "sistemas_lentes",
+        year: "EBAU Madrid - Junio 2022, Opción A, P4",
+        statement: "Dos lentes convergentes iguales de potencia 4 D están separadas 50 cm. Un objeto luminoso se sitúa a 50 cm delante de la primera lente. Calcule la posición de la imagen final del sistema.",
+        solution: `
+            <p><b>Desgloce de un Sistema Dióptrico Separado:</b> Focales $f'_1 = f'_2 = \\frac{1}{4} = +0.25 \\text{ m} = +25 \\text{ cm}$. Distancia $d = +50 \\text{ cm}$.</p>
+            <p><b>Etapa A: Formación Imagen $I_1$ (Lente 1)</b></p>
+            <p>\\[ \\frac{1}{s'_1} - \\frac{1}{-50} = \\frac{1}{25} \\implies \\frac{1}{s'_1} = \\frac{1}{25} - \\frac{1}{50} = \\frac{1}{50} \\implies s'_1 = +50 \\text{ cm} \\]</p>
+            <p><b>Etapa B: Formación Imagen $I_2$ (Lente 2)</b></p>
+            <p>El objeto virtual/real de L2 consiste en la posición final de la fase A desplazado por $d$. Ecuación: $s_2 = s'_1 - d$.</p>
+            <p>\\[ s_2 = 50 - 50 = 0 \\text{ cm} \\]</p>
+            <p>El primer objeto de luz llega e intercede la segunda lente en su exacto centro óptico. Como los rayos por el centro no sufren desviaciones netas para esta formula, se deduce $s'_2 = 0$. Es decir, coincide focalmente con el plano de la segunda lente.</p>
+        `
+    },
+    {
+        id: "sl2",
+        category: "sistemas_lentes",
+        year: "EBAU Madrid - Julio 2020, Opción B, P4",
+        statement: "Una lente divergente de $f'_1 = -20$ cm se coloca 30 cm delante de una lente convergente de $f'_2 = +30$ cm. Si un objeto está a 40 cm delante de la primera lente, localiza la imagen final.",
+        solution: `
+            <p><b>Lente 1 (Divergente, $s_1 = -40 \\text{ cm}$):</b></p>
+            <p>\\[ \\frac{1}{s'_1} - \\frac{1}{-40} = \\frac{1}{-20} \\implies \\frac{1}{s'_1} = -\\frac{1}{20} - \\frac{1}{40} = -\\frac{3}{40} \\implies s'_1 = -13.33 \\text{ cm} \\]</p>
+            <p><b>Lente 2 (Lente convergente separada a $d = 30$):</b></p>
+            <p>\\[ s_2 = s'_1 - d = -13.33 - 30 = -43.33 \\text{ cm} \\implies s_2 = -\\frac{130}{3} \\text{ cm} \\]</p>
+            <p>\\[ \\frac{1}{s'_2} - \\frac{1}{-130/3} = \\frac{1}{f'_2} \\implies \\frac{1}{s'_2} + \\frac{3}{130} = \\frac{1}{30} \\]</p>
+            <p>\\[ \\frac{1}{s'_2} = \\frac{1}{30} - \\frac{3}{130} = \\frac{13 - 9}{390} = \\frac{4}{390} \\]</p>
+            <p>\\[ s'_2 = \\frac{390}{4} = +97.5 \\text{ cm} \\]</p>
+            <p>La conjunción del sistema creará una imagen final Real a 97.5 cm después de la cara de la Lente 2.</p>
+        `
+    },
+    {
+        id: "sl3",
+        category: "sistemas_lentes",
+        year: "EBAU Madrid - Septiembre 2018, Opción A, P4",
+        statement: "Un joven padece miopía y su punto remoto se halla a 1 m del ojo. ¿Cuál debe ser la potencia de sus lentes para ver un objeto en el infinito? (Tratamiento del ojo como sistema).",
+        solution: `
+            <p><b>Miopía en el ojo (Óptica fisiológica):</b> El ojo forma en su superficie retineada imágenes perfectas de cerca, pero las de infinito "caen cortas" al ser muy convergente. Su límite absoluto funcional humano es su Punto Remoto $X_R$ (donde ve nítido sin esfuerzo ocular). Aquñi $X_R = -1 \\text{ m}$.</p>
+            <p>Necesitamos colocarle gafas ($d \approx 0$ con el ojo simplificado). Queremos que miremos un objeto en la lejanía ($s = -\\infty$) y que a través de las gafas el rayo aparente venir del punto real remoto que sí lee en alta definición el globo oftálmico ($s' = X_R = -1 \\text{ m}$).</p>
+            <p><b>Cálculo Gafas:</b></p>
+            <p>\\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} = P \\]</p>
+            <p>\\[ \\frac{1}{-1} - \\frac{1}{-\\infty} = P \\implies -1 - 0 = P \\implies P = -1 \\text{ Dioptrías} \\]</p>
+            <p>Tienen que recetarle gafas con lentes DIVERGENTES de -1D.</p>
+        `
+    }
+];
+
+
+// Robusto iniciador de la aplicación
+function initApp() {
+    try {
+        // ---- LaTeX Rendereing ----
+    const renderMath = () => { if (window.MathJax) { MathJax.typesetPromise(); } };
+
+    // ---- Accordion Logic ----
+    const accordions = document.querySelectorAll('.accordion-header');
+    accordions.forEach(acc => {
+        acc.addEventListener('click', () => {
+            const content = acc.nextElementSibling;
+            if (acc.classList.contains('active')) {
+                acc.classList.remove('active');
+                content.classList.remove('open');
+            } else {
+                accordions.forEach(a => { a.classList.remove('active'); a.nextElementSibling.classList.remove('open'); });
+                acc.classList.add('active');
+                content.classList.add('open');
+            }
+        });
+    });
+
+    // ---- Navigation Logic ----
+    const subNavLinks = document.querySelectorAll('.sub-nav-links li');
+    const directLinks = document.querySelectorAll('.direct-link');
+    const viewContent = document.getElementById('view-content');
+    const viewDetail = document.getElementById('view-detail');
+    const viewCalculator = document.getElementById('view-calculator');
+    const theoryContainer = document.getElementById('theory-container');
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const contentTitle = document.getElementById('content-title');
+    const contentSubtitle = document.getElementById('content-subtitle');
+
+    function clearActiveLinks() {
+        subNavLinks.forEach(l => l.classList.remove('active'));
+        directLinks.forEach(l => l.classList.remove('active'));
+    }
+
+    subNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            clearActiveLinks();
+            link.classList.add('active');
+            viewCalculator.classList.remove('active');
+            viewDetail.classList.remove('active');
+            viewContent.classList.add('active');
+
+            const action = link.getAttribute('data-action');
+            const type = link.getAttribute('data-type');
+            const labelText = link.innerText;
+
+            if (action === 'teoria') {
+                theoryContainer.classList.remove('hidden');
+                exerciseGrid.classList.add('hidden');
+                contentTitle.innerText = `Teoría: ${type === 'espejos' ? 'Espejos Esféricos' : 'Lentes Delgadas y El Ojo'}`;
+                contentSubtitle.innerText = 'Conceptos clave, fórmulas y convenios (DIN 1335).';
+                theoryContainer.innerHTML = teoria[type];
+                renderMath();
+            } else if (action === 'ejercicios') {
+                theoryContainer.classList.add('hidden');
+                exerciseGrid.classList.remove('hidden');
+                contentTitle.innerText = `Ejercicios: ${labelText}`;
+                contentSubtitle.innerText = 'Selección de casos reales de EBAU Madrid resueltos paso a paso.';
+                renderGrid(type);
+            }
+        });
+    });
+
+    directLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            clearActiveLinks();
+            link.classList.add('active');
+            viewContent.classList.remove('active');
+            viewDetail.classList.remove('active');
+            viewCalculator.classList.add('active');
+            btnCalc.click();
+        });
+    });
+
+    // ---- Grids and details ----
+    function renderGrid(category) {
+        exerciseGrid.innerHTML = '';
+        const items = exercises.filter(e => e.category === category);
+        if(items.length === 0) {
+            exerciseGrid.innerHTML = '<p>No hay ejercicios disponibles para esta categoría.</p>';
+            return;
+        }
+
+        items.forEach(ex => {
+            const card = document.createElement('div');
+            card.className = 'exercise-card';
+            card.innerHTML = `
+                <span class="tag">${ex.year}</span>
+                <h3>${category.replace('_', ' ').toUpperCase()}</h3>
+                <p>${ex.statement}</p>
+            `;
+            card.addEventListener('click', () => {
+                viewContent.classList.remove('active');
+                viewDetail.classList.add('active');
+                document.getElementById('exercise-detail-content').innerHTML = `
+                    <span class="tag">${ex.year}</span>
+                    <h2>${category.replace('_', ' ').toUpperCase()}</h2>
+                    <div class="glass-panel" style="margin-bottom:20px; border-color: rgba(255,255,255,0.2)">
+                        <p style="font-size: 1.1rem"><b>Enunciado:</b><br>${ex.statement}</p>
+                    </div>
+                    <div class="glass-panel" style="background: rgba(108, 92, 231, 0.05); border-left: 5px solid var(--accent)">
+                        <h3 style="color:#a29bfe; margin-bottom: 10px">Resolución:</h3>
+                        ${ex.solution}
+                    </div>
+                `;
+                renderMath();
+            });
+            exerciseGrid.appendChild(card);
+        });
+        renderMath();
+    }
+
+    document.getElementById('back-to-list').addEventListener('click', () => {
+        viewDetail.classList.remove('active');
+        viewContent.classList.add('active');
+    });
+
+    // ---- SMart AI Chatbot Logic ----
+    const chatWidget = document.getElementById('chatbot-widget');
+    const chatTrigger = document.getElementById('chatbot-trigger');
+    const chatClose = document.getElementById('chat-toggle-btn');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input-text');
+    const chatSend = document.getElementById('chat-send-btn');
+
+    chatTrigger.addEventListener('click', () => chatWidget.classList.remove('closed'));
+    chatClose.addEventListener('click', () => chatWidget.classList.add('closed'));
+
+    const botResponses = [
+        { keys: ['din', 'convenio', 'signo', 'norma'], ans: '<b>Convenio DIN 1335:</b> Luz izq a dcha. Vértice=origen. Izquierda=-, Derecha=+. Arriba=+, Abajo=-.' },
+        { keys: ['espejo formula', 'espejo ecuacion', 'formula espejo'], ans: '<b>$1/s\' + 1/s = 1/f = 2/R$</b><br>Espejos cóncavos R negativo! Aumento <b>$M = -s\'/s$</b>.' },
+        { keys: ['lente formula', 'lente ecuacion', 'gauss'], ans: '<b>$1/s\' - 1/s = 1/f\'$</b><br>Lleva un SIGNO MENOS. El aumento aquí no lo lleva: <b>$M = s\'/s$</b>.' },
+        { keys: ['potencia', 'dioptria'], ans: 'Potencia es <b>$P = 1/f\'$</b>. ¡Cuidado: $f\'$ DEBE estar en metros para que el resultado sea Dioptrías!' },
+        { keys: ['sistema', 'dos lentes', 'lentes juntas'], ans: 'Para sistemas de lentes: La lente 2 toma como objeto a la imagen de la lente 1. Ojo: $s_2 = s\'_1 - d$. El aumento total es el producto $M_T = M_1 \\cdot M_2$.' }
+    ];
+
+    function handleChat() {
+        const text = chatInput.value.trim().toLowerCase();
+        if (!text) return;
+
+        chatMessages.innerHTML += `<div class="msg user">${text}</div>`;
+        chatInput.value = '';
+
+        let response = 'Intenta preguntar algo clave como "fórmula espejo", "gauss", "sistema", "potencia".';
+        for (let item of botResponses) {
+            if (item.keys.some(k => text.includes(k))) { response = item.ans; break; }
+        }
+        
+        setTimeout(() => {
+            chatMessages.innerHTML += `<div class="msg bot">${response}</div>`;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            renderMath();
+        }, 400);
+    }
+    chatSend.addEventListener('click', handleChat);
+    chatInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleChat(); });
+
+
+    // ---- PHYSICS ENGINE EXACT SIMULATOR V3 (With Systems) ----
+    const canvas = document.getElementById('ray-canvas');
+    const ctx = canvas.getContext('2d');
+    const btnCalc = document.getElementById('btn-calculate');
+    const typeS = document.getElementById('calc-type');
+    const sistemaGroup = document.getElementById('sistema-group');
+    const focalLabel = document.getElementById('focal-label');
+    const focalHint = document.getElementById('focal-hint');
+    
+    // UI toggles
+    typeS.addEventListener('change', () => {
+        let ty = typeS.value;
+        if (ty === 'sistema_lentes') {
+            sistemaGroup.classList.remove('hidden');
+            focalLabel.innerHTML = "Focal de Lente 1 (|f'|) en cm:";
+            focalHint.innerHTML = "Se sumirá como Convergente positiva y Divergente negativa si las mezclas. El input es el módulo.";
+        } else {
+            sistemaGroup.classList.add('hidden');
+            focalLabel.innerHTML = "Radio / Focal en cm:";
+            focalHint.innerHTML = ty.includes('lente') ? "Módulo |f'| de la Lente." : "Módulo |R| del Espejo.";
+        }
+    });
+
+    // Solve logic
+    btnCalc.addEventListener('click', () => {
+        const type = document.getElementById('calc-type').value;
+        const inputS = parseFloat(document.getElementById('calc-s').value);
+        const y = parseFloat(document.getElementById('calc-y').value); 
+        const inputF_raw = parseFloat(document.getElementById('calc-f').value);
+        
+        if (isNaN(inputS) || isNaN(inputF_raw) || isNaN(y)) return;
+
+        let s = inputS;
+        let htmlOutput = "";
+        
+        // Single element structures (Lenses and Mirrors)
+        if (type !== 'sistema_lentes') {
+            let R = null, f = 0, fp = 0; 
+            let isMirror = type.startsWith('espejo');
+
+            if (isMirror) {
+                let absR = Math.abs(inputF_raw);
+                R = type.includes('concavo') ? -absR : +absR;
+                f = R / 2; 
+                let val = (1/f) - (1/s);
+                let sp = val === 0 ? Infinity : 1/val;
+                let M = -sp/s;
+                let isReal = sp < 0; 
+                let yp = M * y; 
+
+                htmlOutput += `<p>Espejo $E$: \\[ \\frac{1}{s'} + \\frac{1}{s} = \\frac{1}{f} \\text{ con } f = ${f} \\]</p>`;
+                htmlOutput += `<p>\\[ s' = ${sp === Infinity ? '\\infty' : sp.toFixed(2)} \\text{ cm}\\]</p>`;
+                if (isFinite(sp)) {
+                    htmlOutput += `<p>\\[ M = -\\frac{s'}{s} = ${M.toFixed(3)} \\implies y' = ${yp.toFixed(2)} \\text{ cm}\\]</p>`;
+                }
+                
+                let nature = sp === Infinity ? "Paralelos al infinito." : `<strong>${isReal ? 'Real' : 'Virtual'}</strong>, <strong>${M > 0 ? 'Derecha' : 'Invertida'}</strong>.`;
+                document.getElementById('calc-output').innerHTML = htmlOutput + `<div class="result-item" style="border-left-color: var(--success); margin-top:20px;">Características: <br> ${nature}</div>`;
+                
+                drawExactRayDiagramMirror(s, y, f, R, sp, yp);
+
+            } else {
+                let absFp = Math.abs(inputF_raw);
+                fp = type.includes('convergente') ? +absFp : -absFp;
+                f = -fp; 
+                let P = 1 / (fp / 100);
+
+                let val = (1/fp) + (1/s);
+                let sp = val === 0 ? Infinity : 1/val;
+                let M = sp/s;
+                let isReal = sp > 0; 
+                let yp = M * y;
+
+                htmlOutput += `<p>Lente: \\[ \\frac{1}{s'} - \\frac{1}{s} = \\frac{1}{f'} \\text{ con } f' = ${fp} \\text{ cm} \\]</p>`;
+                htmlOutput += `<p><b>Potencia:</b> \\[ P = \\frac{1}{${fp/100}} = ${(P).toFixed(2)} \\text{ Dioptrías} \\]</p>`;
+                htmlOutput += `<p>\\[ s' = ${sp === Infinity ? '\\infty' : sp.toFixed(2)} \\text{ cm}\\]</p>`;
+                if (isFinite(sp)) {
+                    htmlOutput += `<p>\\[ M = \\frac{s'}{s} = ${M.toFixed(3)} \\implies y' = ${yp.toFixed(2)} \\text{ cm}\\]</p>`;
+                }
+                
+                let nature = sp === Infinity ? "Paralelos al infinito." : `<strong>${isReal ? 'Real' : 'Virtual'}</strong>, <strong>${M > 0 ? 'Derecha' : 'Invertida'}</strong>.`;
+                document.getElementById('calc-output').innerHTML = htmlOutput + `<div class="result-item" style="border-left-color: var(--warning); margin-top:20px;">Características: <br> ${nature}</div>`;
+                
+                drawExactRayDiagramLens(s, y, f, fp, sp, yp);
+            }
+        } else {
+            // === SISTEMA DE LENTES ===
+            const type2 = document.getElementById('calc-type-2').value;
+            const inputF2_raw = parseFloat(document.getElementById('calc-f2').value);
+            const d = parseFloat(document.getElementById('calc-d').value);
+            
+            // Lente 1 (convergente fijo para la metafora si es módulo, lo derivamos tipo 1)
+            let fP1 = Math.abs(inputF_raw); // Assume convergente si es simple 'sistema' o usa un select L1 extra. 
+            // In layout it says "Módulo |f'|", we'll default L1 to Convergent given UI limits, or let user set it negative. Let's look at negative input:
+            let f1_p = inputF_raw; // Si introduce negativo, es divergente
+            let f1 = -f1_p;
+            let P1 = 1 / (f1_p / 100);
+
+            let val1 = (1/f1_p) + (1/s);
+            let sp1 = val1 === 0 ? Infinity : 1/val1;
+            let M1 = sp1 === Infinity ? 1 : sp1/s;
+            let yp1 = M1 * y;
+
+            // Lente 2
+            let absFp2 = Math.abs(inputF2_raw);
+            let f2_p = type2.includes('convergente') ? absFp2 : -absFp2;
+            let f2 = -f2_p;
+            let P2 = 1 / (f2_p / 100);
+            
+            let s2 = sp1 === Infinity ? -Infinity : sp1 - d; 
+            let sp2, M2 = 1, yp2 = yp1, isRealTotal;
+
+            if (s2 === -Infinity) {
+                // parallel rays hitting L2. Form at L2's focal point
+                sp2 = f2_p;
+                yp2 = 0; // Point
+                M2 = 0;
+            } else {
+                let val2 = (1/f2_p) + (1/s2);
+                sp2 = val2 === 0 ? Infinity : 1/val2;
+                M2 = sp2/s2;
+                yp2 = M2 * yp1;
+            }
+            
+            let Mt = M1 * M2;
+            isRealTotal = sp2 > 0;
+
+            htmlOutput += `<h4>--- LENTE 1 ---</h4>`;
+            htmlOutput += `<p>Focal $f'_1 = ${f1_p}$ cm, $P_1 = ${P1.toFixed(2)}$ D</p>`;
+            htmlOutput += `<p>\\[ \\frac{1}{s'_1} - \\frac{1}{${s}} = \\frac{1}{${f1_p}} \\implies s'_1 = ${sp1 === Infinity ? '\\infty' : sp1.toFixed(2)} \\text{ cm}\\]</p>`;
+            
+            htmlOutput += `<h4>--- LENTE 2 ---</h4>`;
+            htmlOutput += `<p>Focal $f'_2 = ${f2_p}$ cm, $P_2 = ${P2.toFixed(2)}$ D, Separadas $d = ${d}$ cm</p>`;
+            if (s2 !== -Infinity) {
+                htmlOutput += `<p>La imagen $I_1$ se convierte en Objeto 2: \\[ s_2 = s'_1 - d = ${sp1.toFixed(2)} - ${d} = ${s2.toFixed(2)} \\text{ cm}\\]</p>`;
+                htmlOutput += `<p>\\[ \\frac{1}{s'_2} - \\frac{1}{(${s2.toFixed(2)})} = \\frac{1}{${f2_p}} \\implies s'_2 = ${sp2 === Infinity ? '\\infty' : sp2.toFixed(2)} \\text{ cm}\\]</p>`;
+            } else {
+                 htmlOutput += `<p>La imagen $I_1$ está en $\\infty$, los rayos entran a $L_2$ paralelos: \\[ s'_2 = f'_2 = ${f2_p} \\text{ cm}\\]</p>`;
+            }
+
+            htmlOutput += `<h4>--- TOTAL SISTEMA ---</h4>`;
+            htmlOutput += `<p>Potencia Total (Aproximada): \\[ P_T = P_1 + P_2 = ${(P1+P2).toFixed(2)} \\text{ D} \\]</p>`;
+            if (isFinite(sp2)) {
+                htmlOutput += `<p>\\[ M_T = M_1 \\cdot M_2 = ${M1.toFixed(2)} \\cdot ${M2.toFixed(2)} = ${Mt.toFixed(2)} \\]</p>`;
+                htmlOutput += `<p>Tamaño Final: \\[ y'_2 = M_T \\cdot y = ${Mt.toFixed(2)} \\cdot ${y} = ${yp2.toFixed(2)} \\text{ cm} \\]</p>`;
+            }
+
+            document.getElementById('calc-output').innerHTML = htmlOutput;
+            drawExactRayDiagramSystem(s, y, f1, f1_p, d, f2, f2_p, sp1, yp1, s2, sp2, yp2);
+        }
+        
+        renderMath();
+    });
+
+    // Drawing utils
+    function drawAxisAndArrow(ctx, cmToX, cmToY, yBase, s, y, sp, yp, colorStart, colorEnd) {
+        // Objeto
+        drawSolidArrow(ctx, cmToX(s), cmToY(0), cmToX(s), cmToY(y), colorStart, " O");
+        // Imagen
+        if (isFinite(sp)) {
+            drawSolidArrow(ctx, cmToX(sp), cmToY(0), cmToX(sp), cmToY(yp), colorEnd, " I");
+        }
+    }
+
+    function drawSolidArrow(ctx, fx, fy, tx, ty, color, label) {
+        if (fy === ty || !isFinite(ty)) return;
+        var hlen = 12; var angle = Math.atan2(ty-fy, tx-fx);
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(tx, ty);
+        ctx.moveTo(tx, ty); ctx.lineTo(tx - hlen*Math.cos(angle-Math.PI/6), ty - hlen*Math.sin(angle-Math.PI/6));
+        ctx.lineTo(tx - hlen*Math.cos(angle+Math.PI/6), ty - hlen*Math.sin(angle+Math.PI/6)); ctx.lineTo(tx,ty);
+        ctx.fillStyle = color; ctx.fill();
+        ctx.moveTo(fx, fy); ctx.lineTo(tx, ty); ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+        if (label) { ctx.font = "bold 16px Inter"; ctx.fillText(label, tx + 5, ty + (ty < fy ? -5 : 15)); }
+    }
+
+    // MIRRORS
+    function drawExactRayDiagramMirror(s, y, f, R, sp, yp) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let cx = canvas.width / 2, cy = canvas.height / 2;
+        ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
+
+        let maxDist = Math.max(Math.abs(s), Math.abs(R)*1.2, isFinite(sp) ? Math.abs(sp)*1.2 : 50);
+        let scale = (canvas.width/2 - 60) / (maxDist || 1);
+        let h_scale = (cy - 30) / (Math.max(Math.abs(y), isFinite(yp) ? Math.abs(yp) : Math.abs(y)) || 1);
+        
+        const X = cm => cx + cm * scale; const Y = cm => cy - cm * h_scale;
+
+        ctx.lineWidth = 3; ctx.strokeStyle = "#00cec9";
+        ctx.beginPath(); ctx.moveTo(X(0), cy + 150); ctx.lineTo(X(0), cy - 150); ctx.stroke();
+        
+        ctx.beginPath();
+        let ar = Math.max(40, Math.min(Math.abs(R*scale), 900));
+        let centerX_visual = R < 0 ? X(0) + ar : X(0) - ar;
+        ctx.arc(centerX_visual, cy, ar, R < 0 ? -Math.PI/6 : 5*Math.PI/6, R < 0 ? Math.PI/6 : 7*Math.PI/6, false);
+        ctx.stroke();
+
+        ctx.fillStyle = "violet"; ctx.beginPath(); ctx.arc(X(f), cy, 4,0,Math.PI*2); ctx.fill(); ctx.fillText("F", X(f)-5, cy+20);
+        ctx.fillStyle = "purple"; ctx.beginPath(); ctx.arc(X(R), cy, 4,0,Math.PI*2); ctx.fill(); ctx.fillText("C", X(R)-5, cy+20);
+
+        drawAxisAndArrow(ctx, X, Y, y, s, y, sp, yp, "yellow", "#00b894");
+
+        const seg = (x1, y1, x2, y2, c, d=false) => {
+            ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2));
+            ctx.strokeStyle=c; ctx.lineWidth=1.5; if(d){ctx.setLineDash([4,4]); ctx.globalAlpha=0.5;}
+            ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+        };
+
+        // Rayos
+        seg(s, y, 0, y, "magenta"); 
+        let m1 = -y/f; 
+        seg(0, y, s-(maxDist), y + m1*(s-(maxDist)), "magenta"); 
+        if (sp > 0) seg(0, y, sp+50, y + m1*(sp+50), "magenta", true);
+
+        let m2 = (0-y)/(R-s); let hitC = y - m2*s; 
+        seg(s, y, 0, hitC, "cyan"); seg(0, hitC, s-(maxDist), hitC + m2*(s-(maxDist)), "cyan");
+        if (sp > 0) seg(0, hitC, sp+50, hitC + m2*(sp+50), "cyan", true); else seg(0, hitC, sp, yp, "cyan");
+
+        let m3 = (0-y)/(f-s); let hitF = y - m3*s;
+        seg(s, y, 0, hitF, "yellow"); seg(0, hitF, s-(maxDist), hitF, "yellow"); 
+        if (sp > 0) seg(0, hitF, sp+50, hitF, "yellow", true); 
+    }
+
+    // LENSES (Single)
+    function drawExactRayDiagramLens(s, y, f, fp, sp, yp) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let cx = canvas.width / 2, cy = canvas.height / 2;
+        ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
+
+        let maxDist = Math.max(Math.abs(s), Math.abs(fp)*2, isFinite(sp) ? Math.abs(sp)*1.2 : 50);
+        let scale = (canvas.width/2 - 60) / (maxDist || 1);
+        let h_scale = (cy - 30) / (Math.max(Math.abs(y), isFinite(yp) ? Math.abs(yp) : Math.abs(y)) || 1);
+        const X = cm => cx + cm * scale; const Y = cm => cy - cm * h_scale;
+
+        ctx.lineWidth = 3; ctx.strokeStyle = fp > 0 ? "#a29bfe" : "#ff7675";
+        ctx.beginPath(); ctx.moveTo(X(0), cy + 150); ctx.lineTo(X(0), cy - 150); ctx.stroke();
+        ctx.fillStyle = ctx.strokeStyle;
+        if (fp > 0) { ctx.moveTo(X(0),cy-160); ctx.lineTo(X(0)-10,cy-150); ctx.lineTo(X(0)+10,cy-150); ctx.fill(); ctx.moveTo(X(0),cy+160); ctx.lineTo(X(0)-10,cy+150); ctx.lineTo(X(0)+10,cy+150); ctx.fill(); }
+        else { ctx.moveTo(X(0),cy-140); ctx.lineTo(X(0)-10,cy-150); ctx.lineTo(X(0)+10,cy-150); ctx.fill(); ctx.moveTo(X(0),cy+140); ctx.lineTo(X(0)-10,cy+150); ctx.lineTo(X(0)+10,cy+150); ctx.fill(); }
+
+        ctx.fillStyle = "red"; ctx.beginPath(); ctx.arc(X(f), cy, 4,0,Math.PI*2); ctx.fill(); ctx.fillText("F", X(f)-5, cy+20);
+        ctx.fillStyle = "blue"; ctx.beginPath(); ctx.arc(X(fp), cy, 4,0,Math.PI*2); ctx.fill(); ctx.fillText("F'", X(fp)-5, cy+20);
+
+        drawAxisAndArrow(ctx, X, Y, y, s, y, sp, yp, "yellow", "#00b894");
+
+        const seg = (x1, y1, x2, y2, c, d=false) => { ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.strokeStyle=c; ctx.lineWidth=1.5; if(d){ctx.setLineDash([4,4]); ctx.globalAlpha=0.5;} ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; };
+
+        // Ray 1: Magenta
+        seg(s, y, 0, y, "magenta"); let m1 = (0-y)/(fp-0); 
+        seg(0, y, sp>0 ? sp+(maxDist) : sp-(maxDist), y + m1*(sp>0 ? sp+(maxDist) : sp-(maxDist)), "magenta"); 
+        if (sp < 0) seg(0, y, sp-50, y + m1*(sp-50), "magenta", true);
+
+        // Ray 2: Cyan
+        let m2 = y/s; seg(s, y, sp>0 ? sp+(maxDist):0, sp>0 ? (sp+(maxDist))*m2 : 0, "cyan");
+        if (sp < 0) seg(0, 0, sp-50, m2*(sp-50), "cyan", true);
+
+        // Ray 3: Yellow
+        let m3 = (0-y)/(f-s); let hitF = y - m3*s;
+        seg(s, y, 0, hitF, "yellow"); seg(0, hitF, sp>0 ? sp+(maxDist) : sp-(maxDist), hitF, "yellow");
+        if (sp < 0) seg(0, hitF, sp-50, hitF, "yellow", true);
+    }
+
+    // SYSTEMS OF LENSES
+    function drawExactRayDiagramSystem(s, y, f1, fp1, d, f2, fp2, sp1, yp1, s2, sp2, yp2) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let paddingLeft = 100; // offset system back physically
+        
+        let maxX = Math.max(Math.abs(s), d + Math.abs(fp2)*2, isFinite(sp2) ? Math.abs(d+sp2)*1.2 : 50, isFinite(sp1) ? Math.abs(sp1)*1.2 : 50);
+        let scale = (canvas.width - paddingLeft*2) / (maxX*2 || 1);
+        let cy = canvas.height / 2;
+        let h_scale = (cy - 30) / (Math.max(Math.abs(y), Math.abs(yp1), Math.abs(yp2)) || 1);
+        
+        const X = cm => paddingLeft + (cm - s) * scale; // s is at left
+        const Y = cm => cy - cm * h_scale;
+
+        ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); ctx.stroke();
+
+        let l1x = 0;
+        let l2x = d;
+
+        // Draw L1
+        ctx.lineWidth = 3; ctx.strokeStyle = fp1 > 0 ? "#a29bfe" : "#ff7675";
+        ctx.beginPath(); ctx.moveTo(X(l1x), cy + 120); ctx.lineTo(X(l1x), cy - 120); ctx.stroke();
+        ctx.fillText("L1", X(l1x)+5, cy-125);
+
+        // Draw L2
+        ctx.strokeStyle = fp2 > 0 ? "#a29bfe" : "#ff7675";
+        ctx.beginPath(); ctx.moveTo(X(l2x), cy + 120); ctx.lineTo(X(l2x), cy - 120); ctx.stroke();
+        ctx.fillText("L2", X(l2x)+5, cy-125);
+
+        // Focal points L1
+        ctx.fillStyle = "red"; ctx.beginPath(); ctx.arc(X(l1x+f1), cy, 3,0,Math.PI*2); ctx.fill(); ctx.fillText("F1", X(l1x+f1)-5, cy+15);
+        ctx.beginPath(); ctx.arc(X(l1x+fp1), cy, 3,0,Math.PI*2); ctx.fill(); ctx.fillText("F1'", X(l1x+fp1)-5, cy+15);
+        // Focal points L2
+        ctx.fillStyle = "blue"; ctx.beginPath(); ctx.arc(X(l2x+f2), cy, 3,0,Math.PI*2); ctx.fill(); ctx.fillText("F2", X(l2x+f2)-5, cy+15);
+        ctx.beginPath(); ctx.arc(X(l2x+fp2), cy, 3,0,Math.PI*2); ctx.fill(); ctx.fillText("F2'", X(l2x+fp2)-5, cy+15);
+
+        // Objects
+        drawSolidArrow(ctx, X(s), Y(0), X(s), Y(y), "yellow", "O");
+        drawSolidArrow(ctx, X(sp1), Y(0), X(sp1), Y(yp1), "rgba(255, 100, 100, 0.5)", "I1"); // Intermediate
+        drawSolidArrow(ctx, X(l2x + sp2), Y(0), X(l2x + sp2), Y(yp2), "#00b894", "I2"); // Final
+
+        // Rays L1 (Just principal 1 to show interaction)
+        ctx.lineWidth = 1.5; ctx.strokeStyle = "magenta";
+        ctx.beginPath(); ctx.moveTo(X(s), Y(y)); ctx.lineTo(X(l1x), Y(y)); ctx.stroke();
+        let m1 = (0-y)/fp1; 
+        ctx.lineTo(X(l1x + sp1), Y(yp1)); ctx.stroke();
+        
+        // Ray L2. Pick up from I1
+        ctx.strokeStyle = "cyan";
+        ctx.beginPath(); ctx.moveTo(X(sp1), Y(yp1)); ctx.lineTo(X(l2x), Y(yp1)); ctx.stroke();
+        let m2 = (0-yp1)/fp2;
+        ctx.lineTo(X(l2x + sp2), Y(yp2)); ctx.stroke();
+    }
+    
+    } catch (e) {
+        document.body.innerHTML += `<div style="background:red;color:white;padding:20px;position:fixed;bottom:0;left:0;width:100%;z-index:99999;"><b>Error fatal de JavaScript:</b> ${e.message}<br>${e.stack}</div>`;
+        console.error("Error fatal:", e);
+    }
+}
+
+// Ejecutar inmediatamente si ya cargó, o esperar al evento DOM
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
+
+</script>
+</body>
+</html>
+
