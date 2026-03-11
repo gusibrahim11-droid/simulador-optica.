@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBAU Óptica Geométrica Madrid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"></div>
+                <h2>Óptica EBAU</h2>
+            </div>
+            
+            <div class="nav-accordion">
+                <!-- Categoria: ESPEJOS -->
+                <div class="accordion-item">
+                    <button class="accordion-header" id="btn-espejos">
+                        <span>🪞 Espejos Esféricos</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="sub-nav-links">
+                            <li data-action="teoria" data-type="espejos">📘 Teoría General</li>
+                            <li data-action="ejercicios" data-type="espejos_concavos">Espejos Cóncavos</li>
+                            <li data-action="ejercicios" data-type="espejos_convexos">Espejos Convexos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Categoria: LENTES -->
+                <div class="accordion-item">
+                    <button class="accordion-header" id="btn-lentes">
+                        <span>👓 Lentes Delgadas</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="sub-nav-links">
+                            <li data-action="teoria" data-type="lentes">📘 Teoría General</li>
+                            <li data-action="ejercicios" data-type="lentes_convergentes">Convergentes</li>
+                            <li data-action="ejercicios" data-type="lentes_divergentes">Divergentes</li>
+                            <li data-action="ejercicios" data-type="sistemas_lentes">Sistemas y Ojo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Categoria: SIMULADOR -->
+                <button class="menu-btn direct-link active" data-action="simulador">🧮 Simulador y Trazado de Rayos</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View: Content Renderer (Theory or Exercises) -->
+            <section id="view-content" class="view-section">
+                <header>
+                    <h1 id="content-title">Título</h1>
+                    <p id="content-subtitle">Subtítulo</p>
+                </header>
+                <div id="exercise-grid" class="exercise-grid hidden">
+                    <!-- Exercise cards -->
+                </div>
+                <div id="theory-container" class="theory-content glass-panel hidden">
+                    <!-- Theory HTML -->
+                </div>
+            </section>
+
+            <!-- View: Exercise Detail -->
+            <section id="view-detail" class="view-section">
+                <button class="back-btn" id="back-to-list">← Volver a los Ejercicios</button>
+                <article class="exercise-detail" id="exercise-detail-content">
+                    <!-- Detail content injected here -->
+                </article>
+            </section>
+
+            <!-- View: Calculator / Simulator -->
+            <section id="view-calculator" class="view-section active">
+                <header>
+                    <h1>Simulador y Trazado de Rayos Exacto</h1>
+                    <p>Calcula y dibuja los 3 rayos principales con rigor físico.</p>
+                </header>
+                
+                <div class="simulator-layout">
+                    <!-- left column: Inputs -->
+                    <div class="calc-inputs glass-panel">
+                        <div class="input-group">
+                            <label for="calc-type">Tipo de Elemento:</label>
+                            <select id="calc-type">
+                                <option value="espejo_concavo">Espejo Cóncavo</option>
+                                <option value="espejo_convexo">Espejo Convexo</option>
+                                <option value="lente_convergente">Lente Convergente</option>
+                                <option value="lente_divergente">Lente Divergente</option>
+                                <option value="sistema_lentes">Sistema de 2 Lentes</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="calc-s">Posición del objeto ($s$) en cm:</label>
+                            <input type="number" id="calc-s" value="-40" step="any">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="calc-y">Tamaño del objeto ($y$) en cm:</label>
+                            <input type="number" id="calc-y" value="10" step="any">
+                        </div>
+                        
+                        <div id="focal-group" class="input-group">
+                            <label id="focal-label" for="calc-f">Radio / Focal en cm:</label>
+                            <!-- input value is an absolute param, signage dictated by type -->
+                            <input type="number" id="calc-f" value="20" step="any">
+                            <small id="focal-hint">Módulo |f| para lentes o |R| para espejos.</small>
+                        </div>
+
+                        <div id="sistema-group" class="hidden" style="border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 15px; margin-top: 10px;">
+                            <div class="input-group">
+                                <label for="calc-type-2">Tipo de Lente 2:</label>
+                                <select id="calc-type-2">
+                                    <option value="lente_convergente">Lente Convergente</option>
+                                    <option value="lente_divergente">Lente Divergente</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="calc-f2">Focal de Lente 2 (|f'|) en cm:</label>
+                                <input type="number" id="calc-f2" value="10" step="any">
+                            </div>
+                            <div class="input-group">
+                                <label for="calc-d">Separación ($d$) en cm:</label>
+                                <input type="number" id="calc-d" value="30" step="any">
+                            </div>
+                        </div>
+
+                        <button id="btn-calculate" class="primary-btn">Trazar Rayos y Calcular</button>
+                    </div>
+
+                    <!-- right column: formulas -->
+                    <div class="calc-results glass-panel">
+                        <h3>Desarrollo Formal</h3>
+                        <div id="calc-output">
+                            <p class="placeholder-text">Pulsa "Trazar" para ver los cálculos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- full width canvas -->
+                <div class="diagram-container glass-panel">
+                    <h3>Diagrama de Rayos (Escala Exacta)</h3>
+                    <ul class="ray-legend">
+                        <li><span style="color:magenta">■</span> Rayo 1: Paralelo y hacia F/F'</li>
+                        <li><span style="color:cyan">■</span> Rayo 2: Hacia el Centro (Ojo/Vértice o C)</li>
+                        <li><span style="color:yellow">■</span> Rayo 3: Pasa por F/F' y sale Paralelo</li>
+                    </ul>
+                    <canvas id="ray-canvas" width="900" height="400"></canvas>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Chatbot Widget -->
+        <div id="chatbot-widget" class="chatbot-container closed">
+            <div class="chatbot-header">
+                <div>💬 Ayudante Óptico</div>
+                <div id="chat-toggle-btn" class="chatbot-close">✕</div>
+            </div>
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="msg bot">¡Hola! Soy tu asistente para la EBAU. Puedo resolver dudas como: "¿Qué es el convenio DIN?", "¿Fórmula del espejo?" o "¿Aumento lateral?". Pregúntame lo que necesites.</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input-text" placeholder="Escribe tu duda aquí...">
+                <button id="chat-send-btn">Enviar</button>
+            </div>
+        </div>
+        
+        <!-- Trigger Button -->
+        <div id="chatbot-trigger" class="chatbot-trigger">
+            💬
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
